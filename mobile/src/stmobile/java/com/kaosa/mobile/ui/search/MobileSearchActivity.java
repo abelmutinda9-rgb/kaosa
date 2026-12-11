@@ -83,7 +83,7 @@ public class MobileSearchActivity extends MobileActivity
     private static final int SCROLL_END_THRESHOLD_ITEMS = 6;
     private static final int REQUEST_VOICE = 5001;
     /** Pause after the last keystroke before hitting the suggest endpoint. */
-    private static final long SUGGEST_DEBOUNCE_MS = 200;
+    private static final long SUGGEST_DEBOUNCE_MS = 120;
 
     private SearchPresenter mPresenter;
 

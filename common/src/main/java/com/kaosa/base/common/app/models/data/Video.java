@@ -814,6 +814,7 @@ public final class Video {
             description = metadata.getDescription();
         }
         channelId = metadata.getChannelId();
+        SessionPlayed.add(videoId); // Kaosa: no autoplay repeats this session
         nextMediaItem = findNextVideo(metadata);
         shuffleMediaItem = metadata.getShuffleVideo();
         playlistInfo = metadata.getPlaylistInfo();
@@ -941,6 +942,12 @@ public final class Video {
         if (PhoneUi.isEnabled()) {
             nextVideo = ShortsAutoplay.pick(nextVideo, metadata.getSuggestions(), videoId,
                     item -> VideoGroup.isChannelBlocked(Video.from(item)));
+        }
+
+        // Kaosa: outside playlists and mixes, don't autoplay something already played this session.
+        if (!isRemote && playlistId == null && metadata.getPlaylistInfo() == null) {
+            nextVideo = SessionPlayed.avoidRepeat(nextVideo, metadata.getSuggestions(), videoId,
+                    item -> item.isShorts() || VideoGroup.isChannelBlocked(Video.from(item)));
         }
 
         return nextVideo;

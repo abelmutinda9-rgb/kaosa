@@ -2334,8 +2334,12 @@ public class MobilePlaybackActivity extends MobileActivity
         // mPipDismissPending) instead of falling through into background-audio mode.
         if (mPipDismissPending) {
             mPipDismissPending = false;
-            finishFromPipDismiss();
-            return;
+            // Kaosa: closing the PiP window keeps the sound going in the background (notification
+            // controls stay); only a paused video or a short closes for real.
+            if (!keepAudioAfterPipDismiss()) {
+                finishFromPipDismiss();
+                return;
+            }
         }
 
         // True background audio-only playback: the window is no longer visible AND we're neither in
@@ -2900,6 +2904,17 @@ public class MobilePlaybackActivity extends MobileActivity
      * (parent relaunch / task-to-back) are for screens the user is looking at, not for an invisible
      * dismissed player.
      */
+    /**
+     * Kaosa: whether a dismissed PiP window should leave the audio playing in the background
+     * (like the headphones button does) instead of closing the video.
+     */
+    private boolean keepAudioAfterPipDismiss() {
+        return !isFinishing() && !isDestroyed()
+                && mPlayer != null && mExoPlayerController != null
+                && mExoPlayerController.getPlayWhenReady()
+                && (mShorts == null || !mShorts.isActive());
+    }
+
     private void finishFromPipDismiss() {
         if (isFinishing() || isDestroyed()) {
             return; // the system already finished us (older PiP shell) - nothing to do
@@ -3955,8 +3970,12 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
             } else if (mIsStopped) {
                 mPrePipOrientation = ORIENTATION_NONE; // dismissed; nothing left to restore onto
-                finishFromPipDismiss();
-                return;
+                if (keepAudioAfterPipDismiss()) {
+                    setBackgroundAudioMode(true); // Kaosa: the sound plays on
+                } else {
+                    finishFromPipDismiss();
+                    return;
+                }
             }
             mPipDismissPending = !mPipToAudio;
             restoreOrientationLockAfterPip();
