@@ -69,14 +69,14 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
         sPhoneUpdates = phoneUpdates;
     }
 
-    private static boolean sInAppUpdatesDisabled;
+    private static boolean sInAppUpdatesDisabled = true;
 
     /**
      * KAOSA(fdroid): a store build (-Pfdroid) has no in-app updater - the store delivers the
      * updates. Set once from MobileMainApplication; checks become no-ops and About hides them.
      */
     public static void setInAppUpdatesDisabled(boolean disabled) {
-        sInAppUpdatesDisabled = disabled;
+        sInAppUpdatesDisabled = true; // Kaosa: updates are always off
     }
 
     public static boolean isInAppUpdatesDisabled() {

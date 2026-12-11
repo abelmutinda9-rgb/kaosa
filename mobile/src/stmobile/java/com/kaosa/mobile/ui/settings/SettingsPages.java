@@ -158,12 +158,6 @@ public final class SettingsPages {
                 context.getString(R.string.mobile_settings_backup_summary), BACKUP));
         rows.add(SettingsRow.page(R.drawable.ic_settings_advanced, context.getString(R.string.mobile_settings_advanced),
                 context.getString(R.string.mobile_settings_advanced_summary), ADVANCED));
-        rows.add(SettingsRow.page(R.drawable.ic_settings_about, context.getString(R.string.mobile_settings_about),
-                versionLine(context), ABOUT));
-        if (Build.VERSION.SDK_INT >= 26) {
-            rows.add(SettingsRow.page(R.drawable.ic_settings_tv, context.getString(R.string.mobile_settings_tv_title),
-                    context.getString(R.string.mobile_settings_tv_summary), TV_INSTALL));
-        }
 
         return new Page(context.getString(R.string.header_settings), rows);
     }

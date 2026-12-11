@@ -1,0 +1,73 @@
+# Builds the signed Kaosa APKs.
+# - Run by hand (Actions > Release > Run workflow): builds and keeps the APKs as a download.
+# - Push a tag vX.Y.Z: also publishes a GitHub release with the APKs.
+# Secrets: SIGNING_KEY (keystore, base64), KEY_STORE_PASSWORD, ALIAS, KEY_PASSWORD.
+# Every release must use the same key, or installed copies refuse the update.
+name: Release
+
+on:
+  push:
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then echo "::error::SIGNING_KEY secret is missing"; exit 1; fi
+          echo "$SIGNING_KEY" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.keystore"
+            echo "storePassword=$KEY_STORE_PASSWORD"
+            echo "keyAlias=$ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew :mobile:assembleStmobileRelease --stacktrace
+
+      - name: Collect APKs
+        id: meta
+        run: |
+          mkdir dist
+          cp mobile/build/outputs/renamed_apks/stmobileRelease/*.apk dist/
+          ls -l dist
+          echo "name=$(grep -oP 'versionName "\K[0-9]+\.[0-9]+\.[0-9]+[^"]*' mobile/build.gradle | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kaosa ${{ steps.meta.outputs.name }}
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          NAME: ${{ steps.meta.outputs.name }}
+        run: |
+          gh release create "$TAG" dist/* --title "Kaosa $NAME" --generate-notes --target "$GITHUB_SHA"

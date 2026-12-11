@@ -1,62 +1,33 @@
-# Third-party notices & attributions
+# Third-party notices
 
-Kaosa bundles or depends on third-party software and data. This file collects
-the required attributions and license notices. Kaosa itself is MIT-licensed
-(see [`LICENSE`](LICENSE)).
+Kaosa contains code from other open-source projects. Their copyright and license
+notices are kept here and in the files they came with.
 
-## Community data services
+## Base code
 
-Kaosa can query the following community services. Their **data** is licensed
-separately from their code, and Kaosa uses it under those terms:
+- **SmartTube**, **MediaServiceCore** and **SharedModules** — Copyright (c) 2020-present
+  yuliskov, MIT License (see [`LICENSE`](LICENSE), `MediaServiceCore/LICENSE`,
+  `SharedModules/LICENSE`).
+- **MeeTube** and **NewTube** (the phone app this code base comes from) — MIT License,
+  same terms as [`LICENSE`](LICENSE).
 
-- **SponsorBlock** — sponsor-segment data © SponsorBlock and its contributors,
-  licensed under **CC BY-NC-SA 4.0**
-  (https://creativecommons.org/licenses/by-nc-sa/4.0/).
-  API: https://sponsor.ajay.app · Project: https://github.com/ajayyy/SponsorBlock
-  Kaosa uses this data unmodified to skip segments; it does not redistribute
-  the database. Kaosa is a non-commercial, free, open-source project.
-- **DeArrow** — title/thumbnail branding data © DeArrow and its contributors,
-  licensed under **CC BY-NC-SA 4.0**.
-  API: https://sponsor.ajay.app/api/branding · Project: https://dearrow.ajay.app
-  Used unmodified and non-commercially.
-- **Return YouTube Dislike** — dislike-count data via
-  https://returnyoutubedislikeapi.com (https://returnyoutubedislike.com).
-  Used read-only, per the project's public API.
+## Bundled code
 
-> These services are operated by their respective projects and are **not**
-> affiliated with Kaosa. Kaosa's non-commercial status is a condition of
-> using the SponsorBlock/DeArrow data (the NC term); do not add advertising,
-> paid tiers, or other commercial monetization without re-evaluating these
-> licenses.
+- **DoubleTapPlayerView** (`doubletapplayerview-media3/`) — © Vincent Kammerer, MIT.
+  See `doubletapplayerview-media3/LICENSE`.
+- **Slidr / SlidableActivity** (`slidableactivity/`) — © r0adkll, Apache-2.0.
+  See `slidableactivity/LICENSE.md`.
+- **filepicker-lib** (`filepicker-lib/`) — Apache-2.0. See `filepicker-lib/LICENSE`.
+- **j2v8** (`SharedModules/j2v8/`) — © EclipseSource, Eclipse Public License v1.0.
+- **Apache Commons IO** (`SharedModules/commons-io-2.8.0/`) — Apache-2.0.
+- **Kyant backdrop** (github.com/Kyant0/backdrop v2.0.0) — © 2025 Kyant, Apache-2.0.
+  Shaders in `mobile/src/stmobile/java/com/kaosa/mobile/ui/common/GlassView.java`.
 
-## Bundled / vendored code
+## Community data
 
-- **DoubleTapPlayerView** (`doubletapplayerview-media3/`) — © Vincent Kammerer,
-  **MIT** (https://github.com/vkay94/DoubleTapPlayerView). Kaosa vendors a
-  media3-rebased fork. See [`doubletapplayerview-media3/LICENSE`](doubletapplayerview-media3/LICENSE).
-- **Slidr / SlidableActivity** (`slidableactivity/`) — © r0adkll, **Apache-2.0**.
-  See [`slidableactivity/LICENSE.md`](slidableactivity/LICENSE.md).
-- **filepicker-lib** (`filepicker-lib/`) — **Apache-2.0**.
-  See [`filepicker-lib/LICENSE`](filepicker-lib/LICENSE).
+- **SponsorBlock** and **DeArrow** — data © SponsorBlock contributors, CC BY-NC-SA 4.0
+  (https://sponsor.ajay.app). Used unmodified and non-commercially.
+- **Return YouTube Dislike** — data from https://returnyoutubedislikeapi.com.
 
-## Submodules
-
-- **MediaServiceCore** and **SharedModules** — © abelmutinda9-rgb, **MIT** (same license
-  as Kaosa). Kaosa uses its own forks of these repositories.
-  - SharedModules bundles **j2v8** (© EclipseSource, **Eclipse Public License
-    v1.0**) and **Apache Commons IO** (**Apache-2.0**); their notices are
-    preserved inside those directories.
-
-## Kaosa
-
-- **Kyant backdrop** (github.com/Kyant0/backdrop v2.0.0) — © 2025 Kyant,
-  **Apache-2.0**. The rounded-rect refraction-with-dispersion and highlight AGSL
-  shaders in `mobile/src/stmobile/java/com/kaosa/mobile/ui/common/GlassView.java`
-  are ported from it (as vendored by BitChord, github.com/kushagrasinghx/BitChord).
-
-## Upstream
-
-Kaosa is an independent, unofficial fork of **Kaosa** (© abelmutinda9-rgb, MIT —
-https://github.com/abelmutinda9-rgb/Kaosa). Not affiliated with or endorsed by
-Kaosa's developer, Google, or YouTube. "YouTube" and "Android" are
-trademarks of Google LLC.
+Kaosa is not affiliated with or endorsed by Google or YouTube. "YouTube" and
+"Android" are trademarks of Google LLC.
